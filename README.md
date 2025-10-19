@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HackMate 🚀
 
-## Getting Started
+Your AI-powered hackathon team that actually builds things.
 
-First, run the development server:
+HackMate is a web application where you input a project idea and instantly get 3 AI teammates - a Product Manager, Designer, and Developer - who collaborate in real-time to plan, design, and build your project. Watch them discuss, iterate, and create deliverables while you can jump in anytime to guide the conversation.
 
+## Features
+
+- **3 Specialized AI Teammates**: Each with distinct personalities and expertise
+  - **Alex (Product Manager)**: Strategic, user-focused, defines requirements
+  - **Maya (Designer)**: Creative, UX-focused, thinks about user flows
+  - **Sam (Developer)**: Technical, implementation-focused, considers best practices
+
+- **Real-time Collaboration**: Watch your AI team discuss and build in round-robin conversations
+- **Interactive Progress Tracking**: See deliverables being created in real-time
+- **User Intervention**: Jump into conversations anytime to guide direction
+- **Sleek UI**: Modern, intuitive interface showing collaboration flow
+
+## Quick Start
+
+### Prerequisites
+
+- Node.js 18+ 
+- OpenAI API key
+
+### Setup
+
+1. **Clone and install dependencies:**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo>
+cd HackMate
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Set up environment variables:**
+```bash
+cp .env.local.example .env.local
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Edit `.env.local` and add your OpenAI API key:
+```
+OPENAI_API_KEY=your_openai_api_key_here
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. **Run the development server:**
+```bash
+npm run dev
+```
 
-## Learn More
+4. **Open your browser:**
+Visit [http://localhost:3000](http://localhost:3000)
 
-To learn more about Next.js, take a look at the following resources:
+## How to Use
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Start a Project**: Enter your project name and detailed description
+2. **Watch the Magic**: Your AI team will start discussing the project
+3. **Guide the Conversation**: Jump in anytime with your input
+4. **Track Progress**: See deliverables and progress in real-time
+5. **Iterate**: Let the team refine and improve based on feedback
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+src/
+├── app/                 # Next.js app router
+├── components/          # React components
+│   ├── AgentCard.tsx   # Individual agent display
+│   ├── ChatMessage.tsx # Chat message component
+│   ├── ChatPanel.tsx   # Main chat interface
+│   ├── ProjectSetup.tsx # Initial project setup
+│   └── TeamPanel.tsx   # Team overview sidebar
+├── hooks/              # Custom React hooks
+│   └── useDiscussion.ts # Discussion flow logic
+├── lib/                # Utilities and configs
+│   ├── agents.ts       # Agent definitions and prompts
+│   └── openai.ts       # OpenAI integration
+├── store/              # State management
+│   └── chatStore.ts    # Zustand store for chat state
+└── types/              # TypeScript type definitions
+    └── index.ts        # Main type definitions
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Tech Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Frontend**: Next.js 15, React, TypeScript
+- **Styling**: Tailwind CSS, Framer Motion
+- **State Management**: Zustand
+- **AI**: OpenAI GPT-4
+- **Icons**: Lucide React
+
+## Development
+
+### Build for production:
+```bash
+npm run build
+```
+
+### Run linting:
+```bash
+npm run lint
+```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
+
+## License
+
+MIT License - feel free to use this for your own projects!
+
+---
+
+Built with ❤️ for hackathon enthusiasts who want AI teammates that actually ship.
